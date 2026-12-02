@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gait Analysis Flashcards | Rancho Los Amigos Study Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     DESIGN CONCEPT: "The Gait Trail"
+     A clinical study deck themed around the gait cycle itself —
+     navy/ink surface evokes a textbook plate, warm coral accent
+     marks active states, and a footstep-dot progress trail along
+     the bottom literally traces the student's path through the deck
+     (stance phases = filled dots, swing phases = hollow dots).
+     ============================================================ */
+
+  :root{
+    --ink: #121a2e;
+    --ink-soft: #1c2742;
+    --paper: #f7f1e6;
+    --paper-dim: #e9e0cc;
+    --coral: #ff6f4f;
+    --coral-dim: #ffb199;
+    --teal: #3fb8a8;
+    --line: rgba(247,241,230,0.14);
+    --shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(63,184,168,0.14), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(255,111,79,0.12), transparent 45%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 18px 56px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    width:100%;
+    max-width:820px;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:11.5px;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 5vw, 44px);
+    margin:0 0 8px;
+    line-height:1.08;
+  }
+  h1 span{color:var(--coral);}
+  .sub{
+    color:rgba(247,241,230,0.65);
+    font-size:15px;
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  /* ---------- Category Tabs ---------- */
+  .tabs{
+    width:100%;
+    max-width:820px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin:26px 0 8px;
+  }
+  .tab{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(247,241,230,0.04);
+    color:rgba(247,241,230,0.75);
+    cursor:pointer;
+    transition:all 0.2s ease;
+    user-select:none;
+  }
+  .tab:hover{border-color:var(--teal); color:var(--paper);}
+  .tab.active{
+    background:var(--coral);
+    border-color:var(--coral);
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  .count-row{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:rgba(247,241,230,0.5);
+    margin:14px 0 22px;
+    text-align:center;
+  }
+  .count-row b{color:var(--coral-dim);}
+
+  /* ---------- Card Stage ---------- */
+  .stage{
+    width:100%;
+    max-width:620px;
+    perspective:1800px;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    height:360px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform 0.55s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{transform:rotateY(180deg);}
+
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:22px;
+    padding:34px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+
+  .face::before{
+    /* subtle watermark footprint motif */
+    content:"";
+    position:absolute;
+    right:-30px; bottom:-40px;
+    width:220px; height:220px;
+    background:radial-gradient(circle, currentColor 2px, transparent 2.4px);
+    background-size:18px 18px;
+    opacity:0.05;
+    pointer-events:none;
+  }
+
+  .front{
+    background:linear-gradient(160deg, var(--ink-soft), #15203a 70%);
+    color:var(--paper);
+    justify-content:space-between;
+  }
+  .back{
+    background:linear-gradient(160deg, var(--paper), var(--paper-dim));
+    color:var(--ink);
+    transform:rotateY(180deg);
+    justify-content:space-between;
+  }
+
+  .tag{
+    align-self:flex-start;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:999px;
+    background:rgba(255,111,79,0.16);
+    color:var(--coral);
+    border:1px solid rgba(255,111,79,0.35);
+  }
+  .back .tag{
+    background:rgba(63,184,168,0.18);
+    color:#1c8578;
+    border-color:rgba(28,133,120,0.35);
+  }
+
+  .face .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    opacity:0.55;
+    margin-bottom:6px;
+  }
+  .q-text{
+    font-family:'Fraunces', serif;
+    font-size:clamp(19px, 3vw, 24px);
+    line-height:1.38;
+    font-weight:500;
+  }
+  .a-text{
+    font-size:15.5px;
+    line-height:1.55;
+    font-weight:450;
+  }
+  .hint{
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+    opacity:0.45;
+    text-align:center;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:28px;
+  }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 20px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(247,241,230,0.05);
+    color:var(--paper);
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .btn:hover{background:rgba(247,241,230,0.12); transform:translateY(-1px);}
+  .btn.primary{
+    background:var(--coral);
+    border-color:var(--coral);
+    color:var(--ink);
+  }
+  .btn.primary:hover{background:#ff8464;}
+  .btn.icon{padding:12px 16px; font-size:16px;}
+
+  /* ---------- Footstep Progress Trail ---------- */
+  .trail-wrap{
+    width:100%;
+    max-width:620px;
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .trail{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .step{
+    width:12px; height:12px;
+    border-radius:50%;
+    border:1.6px solid rgba(247,241,230,0.3);
+    background:transparent;
+    transition:all 0.25s ease;
+  }
+  .step.done{
+    background:var(--teal);
+    border-color:var(--teal);
+  }
+  .step.current{
+    background:var(--coral);
+    border-color:var(--coral);
+    transform:scale(1.35);
+  }
+  .trail-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:rgba(247,241,230,0.45);
+    letter-spacing:0.08em;
+  }
+
+  footer{
+    margin-top:40px;
+    font-size:12px;
+    color:rgba(247,241,230,0.35);
+    font-family:'JetBrains Mono', monospace;
+    text-align:center;
+  }
+
+  @media (max-width:480px){
+    .card{height:420px;}
+    .face{padding:24px;}
+    .controls{flex-wrap:wrap; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Rancho Los Amigos · Gait Analysis</div>
+  <h1>Flashcard <span>Study Trail</span></h1>
+  <p class="sub">Click a card to flip it. Walk the trail from Initial Contact to Terminal Swing — one concept at a time.</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="count-row">Card <b id="posNum">1</b> of <b id="totalNum">0</b> &nbsp;·&nbsp; Category: <b id="catLabel">All</b></div>
+
+<div class="stage">
+  <div class="card" id="card">
+    <div class="face front">
+      <span class="tag" id="frontTag">PHASES</span>
+      <div>
+        <div class="label">Question</div>
+        <div class="q-text" id="qText">Loading...</div>
+      </div>
+      <div class="hint">Click card to reveal answer ↻</div>
+    </div>
+    <div class="face back">
+      <span class="tag" id="backTag">PHASES</span>
+      <div>
+        <div class="label">Answer</div>
+        <div class="a-text" id="aText">Loading...</div>
+      </div>
+      <div class="hint">Click card to flip back ↻</div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn icon" id="prevBtn" title="Previous">←</button>
+  <button class="btn" id="shuffleBtn">🔀 Shuffle</button>
+  <button class="btn primary" id="flipBtn">Flip Card</button>
+  <button class="btn icon" id="nextBtn" title="Next">→</button>
+</div>
+
+<div class="trail-wrap">
+  <div class="trail" id="trail"></div>
+  <div class="trail-label">YOUR PATH THROUGH THE DECK</div>
+</div>
+
+<footer>Built for NPTE / PT-PTA exam prep &nbsp;·&nbsp; Use ← → keys to navigate, Space to flip</footer>
+
+<script>
+const deck = [
+  {cat:"PHASES", q:"What are the 8 Rancho Los Amigos gait phases, in order?", a:"Initial Contact → Loading Response → Midstance → Terminal Stance → Pre-Swing → Initial Swing → Midswing → Terminal Swing."},
+  {cat:"PHASES", q:"What percentage of the gait cycle is Stance vs. Swing?", a:"Stance ≈ 60% of the cycle; Swing ≈ 40% of the cycle."},
+  {cat:"PHASES", q:"Which phase marks the transition from double-limb support to single-limb support?", a:"Midstance (MSt) — begins single-limb support on the stance leg."},
+  {cat:"PHASES", q:"During which phase does the body transfer weight onto the opposite limb to prepare for swing?", a:"Pre-Swing (PSw), 50–60% of the gait cycle."},
+  {cat:"KINEMATICS", q:"During Loading Response, what are the actions of tibialis anterior and quadriceps?", a:"Tibialis anterior — eccentric, controls plantarflexion to prevent foot slap. Quadriceps — eccentric, controls 15–20° knee flexion for shock absorption."},
+  {cat:"KINEMATICS", q:"During which phase does peak knee flexion occur, and what is the approximate ROM?", a:"Initial Swing (ISw); approximately 60° knee flexion, needed for foot clearance."},
+  {cat:"KINEMATICS", q:"What muscle group drives push-off, and when is it concentrically active?", a:"Gastrocnemius/soleus (plantarflexors); concentric during Terminal Stance (heel rise) and Pre-Swing (toe-off)."},
+  {cat:"KINEMATICS", q:"What muscle decelerates the limb during Terminal Swing, and what contraction type is used?", a:"Hamstrings, contracting eccentrically to decelerate knee extension and hip flexion before Initial Contact."},
+  {cat:"KINEMATICS", q:"At Initial Contact, what are the typical hip, knee, and ankle positions?", a:"Hip: 20–30° flexion. Knee: 0–5° flexion. Ankle: 0° (neutral)."},
+  {cat:"KINEMATICS", q:"During Midstance, which muscle controls frontal plane pelvic stability, and how?", a:"Gluteus medius, contracting eccentrically to control pelvic drop as the body moves over the stance limb."},
+  {cat:"KINEMATICS", q:"What happens at the hip and ankle during Terminal Stance?", a:"Hip moves into 10–20° extension; ankle reaches ~10° dorsiflexion with heel rise as gastroc/soleus contract concentrically."},
+  {cat:"KINEMATICS", q:"General rule: when do muscles work eccentrically vs. concentrically in gait?", a:"Eccentric = controlling/absorbing motion (LR, stance-swing transition, TSw). Concentric = producing propulsion (PSw push-off, ISw swing initiation)."},
+  {cat:"PLANES", q:"Which plane of motion dominates throughout the entire gait cycle?", a:"Sagittal plane — flexion/extension at hip, knee, and ankle drive forward progression."},
+  {cat:"PLANES", q:"Where is frontal plane motion most important, and what controls it?", a:"Loading Response through Midstance; controlled by hip abductors (gluteus medius) managing pelvic obliquity."},
+  {cat:"PLANES", q:"What transverse plane motions occur during normal gait?", a:"Pelvic rotation (~4° each side), femoral/tibial internal-external rotation, and changes in foot progression angle."},
+  {cat:"PATHOLOGY", q:"Patient shows a trunk lean toward the stance limb during Midstance. What's weak, and what's this called?", a:"Weak hip abductors (gluteus medius/minimus) on the stance side — compensated Trendelenburg gait."},
+  {cat:"PATHOLOGY", q:"What impairment causes both foot slap (LR) and steppage gait (swing)?", a:"Weak/denervated dorsiflexors (tibialis anterior), often L5 radiculopathy or peroneal nerve lesion. Foot slap = can't control lowering the foot; steppage = excess hip/knee flexion to clear the dropped foot."},
+  {cat:"PATHOLOGY", q:"Why does a post-stroke patient with extensor synergy show circumduction and hip hiking?", a:"Extensor synergy locks the knee in extension and ankle in plantarflexion/inversion, functionally lengthening the limb. Unable to selectively flex hip/knee/ankle, the patient compensates by circumducting and hiking the hip."},
+  {cat:"PATHOLOGY", q:"What are the hallmark gait features of Parkinson disease, and the underlying cause?", a:"Stooped posture, short shuffling steps, festination, start hesitation/freezing, reduced arm swing, en bloc turning — from degeneration of dopaminergic neurons in the substantia nigra."},
+  {cat:"PATHOLOGY", q:"What causes vaulting, and in which limb does it occur?", a:"Excessive plantarflexion of the STANCE limb to help the contralateral swing limb clear the ground — compensates for a functionally long or spastic swing leg."},
+  {cat:"PATHOLOGY", q:"What is genu recurvatum and what are 3 possible causes?", a:"Hyperextension of the knee during stance. Causes: weak quadriceps (compensatory snap into extension), plantarflexion contracture, or proprioceptive loss."},
+  {cat:"PATHOLOGY", q:"What muscle imbalance produces a scissoring gait, and in whom is it commonly seen?", a:"Hip adductor spasticity, typically from an upper motor neuron lesion (e.g., spastic diplegia/cerebral palsy)."},
+  {cat:"PATHOLOGY", q:"What's the difference between ataxic gait and antalgic gait?", a:"Ataxic = wide-based, uncoordinated, from cerebellar dysfunction or impaired proprioception. Antalgic = shortened stance time on the affected limb due to pain avoidance."},
+  {cat:"PATHOLOGY", q:"What causes excessive knee flexion during stance phase?", a:"Weak quadriceps, a knee or hip flexion contracture, or plantarflexor weakness."}
+];
+
+const categories = ["ALL", "PHASES", "KINEMATICS", "PLANES", "PATHOLOGY"];
+let currentCat = "ALL";
+let filtered = [...deck];
+let idx = 0;
+let flipped = false;
+
+const tabsEl = document.getElementById('tabs');
+const cardEl = document.getElementById('card');
+const qText = document.getElementById('qText');
+const aText = document.getElementById('aText');
+const frontTag = document.getElementById('frontTag');
+const backTag = document.getElementById('backTag');
+const posNum = document.getElementById('posNum');
+const totalNum = document.getElementById('totalNum');
+const catLabel = document.getElementById('catLabel');
+const trailEl = document.getElementById('trail');
+
+function buildTabs(){
+  tabsEl.innerHTML = '';
+  categories.forEach(c=>{
+    const btn = document.createElement('div');
+    btn.className = 'tab' + (c===currentCat ? ' active' : '');
+    btn.textContent = c === "ALL" ? "All Cards" : c.charAt(0) + c.slice(1).toLowerCase();
+    btn.onclick = ()=> setCategory(c);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function setCategory(c){
+  currentCat = c;
+  filtered = c === "ALL" ? [...deck] : deck.filter(d=>d.cat===c);
+  idx = 0;
+  flipped = false;
+  cardEl.classList.remove('flipped');
+  buildTabs();
+  render();
+}
+
+function buildTrail(){
+  trailEl.innerHTML = '';
+  filtered.forEach((_,i)=>{
+    const dot = document.createElement('div');
+    dot.className = 'step' + (i < idx ? ' done' : '') + (i === idx ? ' current' : '');
+    trailEl.appendChild(dot);
+  });
+}
+
+function render(){
+  const item = filtered[idx];
+  qText.textContent = item.q;
+  aText.textContent = item.a;
+  frontTag.textContent = item.cat;
+  backTag.textContent = item.cat;
+  posNum.textContent = idx + 1;
+  totalNum.textContent = filtered.length;
+  catLabel.textContent = currentCat === "ALL" ? "All" : currentCat.charAt(0) + currentCat.slice(1).toLowerCase();
+  buildTrail();
+}
+
+function flip(){
+  flipped = !flipped;
+  cardEl.classList.toggle('flipped', flipped);
+}
+
+function next(){
+  flipped = false;
+  cardEl.classList.remove('flipped');
+  idx = (idx + 1) % filtered.length;
+  render();
+}
+function prev(){
+  flipped = false;
+  cardEl.classList.remove('flipped');
+  idx = (idx - 1 + filtered.length) % filtered.length;
+  render();
+}
+function shuffle(){
+  for(let i = filtered.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+  }
+  idx = 0;
+  flipped = false;
+  cardEl.classList.remove('flipped');
+  render();
+}
+
+cardEl.addEventListener('click', flip);
+document.getElementById('flipBtn').addEventListener('click', flip);
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('prevBtn').addEventListener('click', prev);
+document.getElementById('shuffleBtn').addEventListener('click', shuffle);
+
+document.addEventListener('keydown', (e)=>{
+  if(e.code === 'Space'){ e.preventDefault(); flip(); }
+  if(e.code === 'ArrowRight'){ next(); }
+  if(e.code === 'ArrowLeft'){ prev(); }
+});
+
+buildTabs();
+render();
+</script>
+
+</body>
+</html>
